@@ -1,0 +1,6 @@
+{
+  "name": "Convoy",
+  "description": "Production backend foundation for Convoy — multi-vehicle group travel coordination with auth, trips, and shareable join codes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

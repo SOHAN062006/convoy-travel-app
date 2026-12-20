@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #12151a;
+  --color-surface: #1b1f26;
+  --color-surface-elevated: #222730;
+  --color-border-subtle: #2a3038;
+  --color-accent: #ff7a45;
+  --color-accent-hover: #ff8f61;
+  --color-accent-blue: #5b8def;
+  --color-ink: #f2f4f7;
+  --color-ink-muted: #98a2b3;
+  --color-ink-subtle: #6e7787;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #12151a;
+    color: #f2f4f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff7a45;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet OpenStreetMap dark styling matching Convoy's #12151A / #1B1F26 palette */
+.convoy-map-container {
+  background-color: #12151a;
+  font-family: var(--font-sans);
+}
+
+.convoy-map-container .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.65);
+}
+
+.convoy-map-container .leaflet-control-zoom {
+  border: 1px solid #2a3038 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.convoy-map-container .leaflet-control-zoom a {
+  background-color: #1b1f26 !important;
+  color: #f2f4f7 !important;
+  border-bottom: 1px solid #2a3038 !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 16px !important;
+}
+
+.convoy-map-container .leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.convoy-map-container .leaflet-control-zoom a:hover {
+  background-color: #222730 !important;
+  color: #ff7a45 !important;
+}
+
+.convoy-map-container .leaflet-control-attribution {
+  background: rgba(18, 21, 26, 0.82) !important;
+  color: #98a2b3 !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 8px;
+}
+
+.convoy-map-container .leaflet-control-attribution a {
+  color: #5b8def !important;
+}
+
+.convoy-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.convoy-map-container .leaflet-popup-content-wrapper {
+  background: #1b1f26;
+  color: #f2f4f7;
+  border: 1px solid #2a3038;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.convoy-map-container .leaflet-popup-tip {
+  background: #1b1f26;
+  border: 1px solid #2a3038;
+}
+
+.convoy-map-container .leaflet-popup-close-button {
+  color: #98a2b3 !important;
+}
+
